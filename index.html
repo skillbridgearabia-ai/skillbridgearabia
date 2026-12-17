@@ -410,30 +410,28 @@ tr:hover td{background:var(--surf2)}
       </div>
     </div>
     <div class="auth-stats">
-      <div><div class="as-num">6,200+</div><div class="as-lbl">Certified workers</div></div>
-      <div><div class="as-num">98%</div><div class="as-lbl">Placement rate</div></div>
+      <div><div class="as-num">Pilot</div><div class="as-lbl">First cohort forming</div></div>
+      <div><div class="as-num">Jeddah</div><div class="as-lbl">Pilot starting</div></div>
       <div><div class="as-num">Free</div><div class="as-lbl">For workers</div></div>
     </div>
   </div>
   <div class="afp">
     <div class="afw">
       <h2>Welcome back</h2>
-      <p class="lead">Sign in to continue your certification journey.</p>
+      <p class="lead">Pilot preview with demo data — not a live account system yet.</p>
       <div class="role-sw">
         <button class="rb active" onclick="setRole('worker')">Worker</button>
         <button class="rb" onclick="setRole('business')">Business</button>
-        <button class="rb" onclick="setRole('admin')">Admin</button>
       </div>
       <div id="login-form">
         <div class="field"><label>Email address</label><input type="email" id="li-email" placeholder="you@email.com"></div>
         <div class="field"><label>Password</label><input type="password" id="li-pass" placeholder="••••••••"></div>
         <button class="btn-primary" onclick="doLogin()">Sign in →</button>
         <div class="auth-sw">New here? <a onclick="toggleAuth()">Create a free account</a></div>
-        <div class="divider"><hr><span>or try a demo</span><hr></div>
+        <div class="divider"><hr><span>or explore the demo (sample data)</span><hr></div>
         <div class="demo-grid">
           <div class="demo-chip" onclick="quickDemo('worker')">👷 Worker</div>
           <div class="demo-chip" onclick="quickDemo('business')">🏢 Business</div>
-          <div class="demo-chip" onclick="quickDemo('admin')">⚙️ Admin</div>
           <div class="demo-chip" onclick="window.open('https://lelo-app-5a2df944.base44.app/Home','_blank')">🚀 Quick Preview</div>
         </div>
       </div>
@@ -792,11 +790,11 @@ function markDone(cid,lid){if(S.enrollments[cid])S.enrollments[cid].lessonsDone[
 function recordQ(cid,qi,ok){if(S.enrollments[cid])S.enrollments[cid].quizResults[qi]=ok;}
 
 // ── AUTH ──
-function setRole(r){S.role=r;document.querySelectorAll('.rb').forEach((b,i)=>b.classList.toggle('active',['worker','business','admin'][i]===r));document.getElementById('wk-xtra').style.display=r==='worker'?'block':'none';document.getElementById('biz-xtra').style.display=r==='business'?'block':'none';}
-function toggleAuth(){const li=document.getElementById('login-form'),re=document.getElementById('reg-form'),isL=li.style.display!=='none';li.style.display=isL?'none':'block';re.style.display=isL?'block':'none';document.querySelector('.afw h2').textContent=isL?'Create account':'Welcome back';document.querySelector('.afw .lead').textContent=isL?'Join SkillBridge to start your GCC journey.':'Sign in to continue your certification journey.';}
-function doLogin(){const em=document.getElementById('li-email').value.trim();if(!em){showToast('Enter your email','err');return;}const d={'admin@skillbridge.sa':{name:'Platform Admin',role:'admin',email:'admin@skillbridge.sa'},'business@example.com':{name:'Al-Fares Café',role:'business',email:'business@example.com'},'worker@example.com':{name:'Mohammad Rahman',role:'worker',email:'worker@example.com',country:'Bangladesh'}};const u=d[em]||{name:em.split('@')[0]||'User',role:S.role,email:em};u.role=S.role;S.user=u;launchApp();}
+function setRole(r){S.role=r;document.querySelectorAll('.rb').forEach((b,i)=>b.classList.toggle('active',['worker','business'][i]===r));document.getElementById('wk-xtra').style.display=r==='worker'?'block':'none';document.getElementById('biz-xtra').style.display=r==='business'?'block':'none';}
+function toggleAuth(){const li=document.getElementById('login-form'),re=document.getElementById('reg-form'),isL=li.style.display!=='none';li.style.display=isL?'none':'block';re.style.display=isL?'block':'none';document.querySelector('.afw h2').textContent=isL?'Create account':'Welcome back';document.querySelector('.afw .lead').textContent=isL?'Register interest in the Jeddah pilot.':'Pilot preview with demo data — not a live account system yet.';}
+function doLogin(){const em=document.getElementById('li-email').value.trim();if(!em){showToast('Enter your email','err');return;}const d={'business@example.com':{name:'Al-Fares Café',role:'business',email:'business@example.com'},'worker@example.com':{name:'Mohammad Rahman',role:'worker',email:'worker@example.com',country:'Bangladesh'}};const u=d[em]||{name:em.split('@')[0]||'User',role:S.role,email:em};u.role=(S.role==='business'?'business':'worker');S.user=u;launchApp();}
 function doRegister(){const fn=document.getElementById('rg-first').value.trim(),ln=document.getElementById('rg-last').value.trim(),em=document.getElementById('rg-email').value.trim();if(!fn||!em){showToast('Fill required fields','err');return;}S.user={name:`${fn} ${ln}`.trim(),email:em,role:S.role,country:S.role==='worker'?(document.getElementById('rg-country').value||''):'',biz:S.role==='business'?(document.getElementById('rg-biz')?.value||''):''};showToast(`Welcome, ${fn}! 🎉`,'ok');launchApp();}
-function quickDemo(r){const m={worker:{name:'Mohammad Rahman',role:'worker',email:'worker@example.com',country:'Bangladesh'},business:{name:'Al-Fares Café',role:'business',email:'business@example.com'},admin:{name:'Platform Admin',role:'admin',email:'admin@skillbridge.sa'}};S.role=r;S.user=m[r];launchApp();}
+function quickDemo(r){if(r!=='worker'&&r!=='business')return;const m={worker:{name:'Mohammad Rahman',role:'worker',email:'worker@example.com',country:'Bangladesh'},business:{name:'Al-Fares Café',role:'business',email:'business@example.com'}};S.role=r;S.user=m[r];launchApp();}
 function doLogout(){S.user=null;S.enrollments={};document.getElementById('auth').style.display='flex';document.getElementById('app').style.display='none';}
 function launchApp(){
   document.getElementById('auth').style.display='none';
@@ -805,7 +803,7 @@ function launchApp(){
   document.getElementById('sb-uname').textContent=u.name;
   document.getElementById('sb-uemail').textContent=u.email;
   document.getElementById('sb-av').textContent=u.name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
-  document.getElementById('sb-pl').textContent={worker:'Worker Portal',business:'Business Portal',admin:'Admin Console'}[u.role];
+  document.getElementById('sb-pl').textContent={worker:'Worker Portal',business:'Business Portal'}[u.role];
   buildNav(u.role); goTo('dashboard');
   setInterval(()=>{const el=document.getElementById('tb-time');if(el)el.textContent=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});},1000);
 }
@@ -835,7 +833,7 @@ function goTo(p){
 // ═══════════════════════════════════
 // DASHBOARD
 // ═══════════════════════════════════
-function renderDash(r){if(r==='admin'){renderAdminDash();return;}if(r==='business'){renderBizDash();return;}renderWorkerDash();}
+function renderDash(r){if(r==='business'){renderBizDash();return;}renderWorkerDash();}
 function renderWorkerDash(){
   const pg=document.getElementById('page-dashboard');
   const ids=Object.keys(S.enrollments);
@@ -1384,7 +1382,7 @@ function closeCert(){document.getElementById('cert-overlay').classList.remove('o
 function showToast(msg,type='ok'){const el=document.getElementById('toast');el.textContent=msg;el.className=`toast ${type} vis`;clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('vis'),3500);}
 
 // INIT
-setTimeout(()=>showToast('Click a demo button to explore as Worker, Business, or Admin','ok'),600);
+setTimeout(()=>showToast('Demo preview with sample data — explore as Worker or Business','ok'),600);
 
 </script>
 </body>
